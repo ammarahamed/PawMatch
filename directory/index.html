@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PawMatch · Lost &amp; found directory</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+input:not([type=checkbox]),select,textarea{display:block;width:100%;color:inherit;background:white;font:inherit;border:1px solid #bccac1;border-radius:10px;padding:10px;margin:5px 0 12px}
+label{display:block;font-weight:600;font-size:14px;text-align:left;margin-bottom:10px}
+form{text-align:left}
+form .pair{gap:12px}
+.actions{gap:9px}
+#reports{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:18px}
+.card{padding:14px;overflow-wrap:anywhere}
+.card img,.photo{width:100%;height:215px;object-fit:contain;background:#f5f4ef;border-radius:13px}
+.card p{margin:6px 0}.card button{width:100%;margin-top:8px}
+.card small{display:block;margin:10px 0 3px}
+.badge{background:#ffedc8;border-radius:20px;padding:4px 12px;display:inline-block}
+.nav a, a{color:inherit}
+dialog{max-width:660px;overflow-wrap:anywhere}
+.close{float:right}
+#detail img.avatar{width:76px;height:76px;border-radius:50%;object-fit:cover}
+summary{cursor:pointer;font-weight:600}
+#notice{color:#86490e}
+#searchFile{max-width:290px;margin:0}
+#area{max-width:310px;margin:0}
+select.filter{width:auto;margin:0}
+#preview{width:66px;height:62px;object-fit:cover;border-radius:12px}
+.hero p{max-width:660px}
+@media(max-width:650px){.nav{font-size:13px;gap:3px}.nav .plain{padding:3px}.logo{font-size:18px}.actions>*{flex-grow:1}.pair{display:block}.hero{display:block}.hero .actions{margin-bottom:0}}
+[hidden]{display:none!important}
+body{background:#faf9f5}
+.wrap{width:min(1120px,92%)}
+.nav{height:74px;gap:24px}
+.nav a{text-decoration:none;font-size:14px;font-weight:600}
+#settings{border:1px solid #cad6cc;border-radius:25px;padding:9px 18px}
+.welcome{margin:26px 0 18px;background:#e5f2e9;border-radius:28px;position:relative;overflow:hidden}
+.copy{padding:42px 4.5%;position:relative;z-index:1;width:64%}
+.copy small{display:flex;align-items:center;gap:9px;font-size:11px}
+.copy i{display:inline-block;background:#398265;width:8px;height:8px;border-radius:50%}
+.copy h1{font-size:clamp(44px,5.65vw,73px);letter-spacing:-.055em;margin:10px 0 14px}
+.copy em{color:#247357}
+.copy p{max-width:440px;font-size:17px;color:#36594e}
+.art{position:absolute;bottom:0;right:0;width:45%}
+.cta,.look,.filters,.topline,#tabs,#upload{display:flex;align-items:center;gap:12px}
+.primary{font-size:15px;padding:14px 22px}
+.cta span{margin-left:14px;font-size:18px}
+#found{background:#ffd07d;color:var(--ink)}
+#found:hover{background:#ffc257}
+.look{box-shadow:0 4px 13px #25403306;padding:20px 28px;justify-content:space-between}
+.look p{margin:0;font-size:15px}
+.look h2{margin-bottom:2px}
+#upload{margin-left:auto;justify-content:center;width:44%;padding:16px;border:1.5px dashed #79a28c;background:#f4faf5;border-radius:15px;color:#21634d}
+#upload:hover,#upload.active{background:#e1f1e0}
+#choose span{font-weight:400;color:#557164}
+#preview{height:42px;width:42px}
+.topline{margin:28px 0 16px}
+.topline h2{font-size:25px;margin:0}
+#count{font-size:13px;padding:4px 10px;border-radius:22px;background:#e4ece6}
+#refresh{margin-left:auto}
+#tabs{background:#eeeee8;border-radius:14px;gap:3px;padding:4px}
+#tabs button{padding:9px 21px;font-size:14px;border-radius:11px;color:#50685f}
+#tabs [aria-pressed=true]{background:var(--ink);color:white}
+#area{max-width:none;flex:1}
+.filters{margin-bottom:18px}
+#reports:has(.empty){display:block}
+.empty{background:#f1f0e9;text-align:center;border-radius:18px;padding:34px 18px}
+.empty p{margin:4px auto 0;font-size:15px}
+.empty strong{font-size:18px}
+dialog{padding:30px}
+dialog::backdrop{backdrop-filter:blur(4px)}
+dialog h2{margin-top:8px}
+#report .primary{width:100%}
+#report label:has(input[type=checkbox]){border-radius:12px;padding:12px;background:#f1f6f1;font-weight:450}
+#report input[type=file]{font-size:13px;background:#f8f9f5}
+#report input::file-selector-button{border:0;border-radius:8px;padding:9px;background:#dcebe0;color:#16483e}
+.card button{background:#e5f2e9}
+details{margin-top:18px}
+@media(max-width:900px){
+.copy{padding:30px 4%}.copy p{max-width:350px}
+.cta .primary{padding:12px 16px}.look{padding:16px}
+#tabs button{padding:9px 13px}
+#choose span{display:none}
+}
+@media(max-width:700px){
+.nav{gap:10px;height:62px}.nav a{font-size:12px}.nav .logo{gap:4px}.nav svg{width:28px}
+#settings{padding:6px 10px;font-size:12px}
+.welcome{margin:14px 0;border-radius:20px}
+.copy{padding:24px 20px 0;width:100%}
+.copy h1{font-size:clamp(35px,10.5vw,51px)}
+.copy p{font-size:15px;margin-bottom:14px}
+.art{position:relative;display:block;margin:0 auto;width:64%;max-width:260px}
+.cta button{font-size:14px}.cta span{margin-left:2px}
+.cta .primary{padding:11px 4px}
+.look,.filters{flex-wrap:wrap;gap:8px}
+.look p{font-size:14px}
+#upload{width:100%;padding:10px}
+#tabs{flex:auto}#tabs button{flex:1;padding:8px}
+#species{font-size:14px;padding:10px 5px}
+#area{flex:1 1 70%;font-size:14px}
+.topline{margin:20px 0 12px;gap:5px}
+.topline h2{font-size:20px}
+#refresh{padding:5px}
+footer{font-size:11px}
+dialog{padding:18px}
+}
+</style>
+<header><div class="wrap nav"><div class="logo"><svg width="36" height="36" viewBox="0 0 40 40" fill="currentColor"><rect width="40" height="40" rx="13" fill="#16483e"/><g fill="#ffcc72" transform="rotate(-12 20 20)"><ellipse cx="10" cy="17" rx="3" ry="4"/><ellipse cx="17" cy="11" rx="3" ry="4"/><ellipse cx="25" cy="12" rx="3" ry="4"/><ellipse cx="31" cy="18" rx="3" ry="4"/><path d="M10 28Q10 25 16 20Q20 16 24 20Q34 29 27 31Q20 29 14 31Q10 31 10 28"/></g></svg>PawMatch</div><a href="/offline" target="_blank" rel="noopener">Offline matcher</a><button class="plain" id="settings">AI settings</button></div></header>
+<main class="wrap">
+<section class="welcome">
+<div class="copy"><small><i></i> Lost &amp; found directory</small>
+<h1>Bring them <em>home.</em></h1>
+<p>Share a missing pet or match a photo to help a found animal get back to their family.</p>
+<div class="cta"><button class="primary" id="lost">I lost a pet <span>↗</span></button><button class="primary" id="found">I found a pet <span>↗</span></button></div></div>
+<svg class="art" viewBox="0 0 500 310" aria-hidden="true">
+<circle fill="#ffda8b" cx="273" cy="188" r="157"/>
+<path fill="#fffbee" d="M12 80q0-14 19-13q9-30 41-18q12 4 14 16q23-2 24 15zM373 48q3-9 17-9q9-30 36-10q18-2 22 19z"/>
+<path fill="#98c6a7" d="M0 310Q82 207 156 250Q236 316 347 229Q463 147 530 199V310"/>
+<path fill="#41836e" d="M44 310q8-27 53-26q-57-79-19-76q26 4 37 64q-3-92 36-97q24 15-19 108l43 27M383 310q29-111 67-104q26 14-23 68q81-51 81-11l-1 47"/>
+<g stroke="#183f36" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<path fill="#e49046" d="M200 320Q202 271 232 220C150 193 188 72 255 75Q335 41 370 133Q401 193 346 226Q391 247 394 320"/>
+<path fill="#ffefcd" stroke="none" d="M237 309Q235 267 266 218Q216 208 260 155Q287 131 279 80Q302 104 303 145Q309 162 327 177Q346 216 304 220L349 311"/>
+<path fill="#954a2e" d="M246 79Q219 48 173 114Q124 184 177 190Q212 195 218 139Q226 91 246 79M324 78Q356 54 392 108C451 185 381 216 365 165Q357 109 324 78"/>
+<path d="M236 221Q286 248 349 222L355 239Q292 271 228 238Z" fill="#2c8071"/>
+<circle cx="292" cy="256" r="15" fill="#ffcc58"/>
+<path fill="#183f36" d="M273 165Q291 159 302 166Q302 178 288 182Q275 179 273 165"/>
+<path d="M250 142v6M324 142v6" stroke-width="10"/>
+<path fill="#ee8979" d="M272 190Q281 237 299 207L304 190"/>
+<path d="M288 182V189Q275 203 260 188M288 189Q302 204 314 188" fill="#ffefcd"/>
+<path fill="#fffcf2" d="M103 315Q98 277 128 259Q78 239 105 190L101 131L153 164Q177 158 197 165L239 128L237 195Q260 237 215 258Q240 269 240 318"/>
+<path fill="#365852" d="M102 132L153 165Q150 209 102 207L106 189ZM238 130L197 166Q209 196 237 195Z"/>
+<path fill="#f5917e" d="M162 219h17l-9 9z"/>
+<path d="M130 215v3M207 215v3" stroke-width="9"/>
+<path fill="none" d="M170 228q-9 10-17 3M170 228q10 10 17 3M124 230l-36-5M125 239l-37 5M216 229l39-5M217 238l38 6"/>
+<path fill="#f48e66" d="M124 261Q176 280 218 260L224 272Q168 296 119 273Z"/>
+<circle cx="174" cy="284" r="10" fill="#ffce65"/>
+<path fill="#f08056" stroke="none" d="M152 85C112 58 144 37 153 59C168 37 189 68 152 85"/>
+<path stroke="#327b62" d="M66 137v21m-10-11h20M444 99v23m-11-12h22"/>
+</g></svg></section>
+<section class="look panel">
+<div><h2>Search by photo</h2><p>Compare against directory photos on your device.</p>
+<div role="status" id="notice"></div></div>
+<input id="searchFile" aria-label="Photo for local search" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+<button id="upload"><img id="preview" alt="Search reference" hidden>
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 7h4l2-3h6l2 3h4q1 0 1 2v9q0 2-2 2H4q-2 0-2-2V9q0-2 1-2Z"/><circle cx="12" cy="13" r="4"/></svg>
+<span id="choose">Choose a photo <span>or drop it here</span></span></button>
+<button class="primary" id="match" hidden>Match again</button></section>
+<section class="browse"><div class="topline"><h2>Pet directory</h2><span id="count">Loading…</span><button class="plain" id="refresh">↻ Refresh</button></div>
+<div class="filters">
+<nav id="tabs" aria-label="Report type"><button data-tab="" aria-pressed="true">All pets</button><button data-tab="lost">Lost</button><button data-tab="found">Found</button></nav>
+<select id="kind" hidden><option value="">All</option><option value="lost">Lost</option><option value="found">Found</option></select>
+<select class="filter" id="species" aria-label="Species"><option value="">All animals</option><option>Dog</option><option>Cat</option><option>Other</option></select>
+<input type="search" id="area" placeholder="Search area, name or markings" aria-label="Search text">
+<button class="plain" id="clear">Reset</button></div></section>
+<div id="reports"></div>
+<footer><span id="mode">DINOv2 Small · Local photo matching</span>Community submissions only</footer>
+</main>
+<dialog id="post"><button class="plain close">Close ✕</button>
+<form id="report"><h2 id="heading"></h2><p id="tip"></p>
+<input name="kind" type="hidden">
+<div class="pair"><label>Pet photo<input type="file" required name="pet" accept="image/jpeg,image/png,image/webp"></label><label>Second angle (optional)<input type="file" name="extra" accept="image/jpeg,image/png,image/webp"></label></div>
+<div class="pair"><label>Animal<select name="species"><option>Dog</option><option>Cat</option><option>Other</option></select></label><label>Pet name if known<input name="name" maxlength="60"></label></div>
+<div class="pair"><label>Date<input name="date" required type="date"></label><label>Town or neighbourhood<input name="area" required maxlength="100"></label></div>
+<label>Description and markings<textarea name="notes" maxlength="500" placeholder="Keep one identifying detail private for verification."></textarea></label>
+<label id="reward">Reward (optional, include currency)<input name="reward" maxlength="50"></label>
+<h2>Your public profile</h2>
+<div class="pair"><label>Display name<input name="person" required maxlength="60"></label><label>Contact email or phone<input name="contact" required maxlength="120"></label></div>
+<label>About you or your work (optional)<input name="bio" maxlength="120"></label>
+<label>Profile picture (optional)<input type="file" name="avatar" accept="image/jpeg,image/png,image/webp"></label>
+<label><input type="checkbox" name="consent" required> Everyone who can access this directory may see my report, photos and contact details. I have permission to share them.</label>
+<label><input type="checkbox" name="cloud"> Allow visitors to use my pet photos in optional third-party AI comparisons.</label>
+<p>Leave out home addresses and sensitive details. Save your removal code after posting.</p>
+<button class="primary">Publish report</button><p id="error" role="alert"></p></form></dialog>
+<dialog id="details"><button class="plain close">Close ✕</button><div id="detail"></div></dialog>
+<dialog id="config"><button class="plain close">Close ✕</button><h2>AI settings</h2>
+<p>Photo ranking always runs locally. Optionally ask a vision model to compare a selected pair of pet photos.</p>
+<label>Pair comparison<select id="provider"><option value="">Local ranking only</option><option value="https://openrouter.ai/api/v1">OpenRouter</option><option value="https://api.openai.com/v1">OpenAI</option><option value="http://localhost:11434/v1">Local Ollama</option><option value="custom">Custom OpenAI-compatible provider</option></select></label>
+<div id="cloud" hidden>
+<label>API base URL<input id="endpoint" type="url" placeholder="https://example.org/v1"></label>
+<label>Vision model ID<input id="model" placeholder="Provider's exact vision model name"></label>
+<label>API key (optional for local servers)<input id="key" type="password" autocomplete="off"></label>
+<p>Use only a trusted endpoint and a restricted key. Settings stay in this tab. Your browser must be allowed to access the provider. Requests may cost money.</p></div>
+<button class="primary" id="done">Done</button></dialog>
+<script type="module" src="/directory.js"></script>
+</html>

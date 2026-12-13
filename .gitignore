@@ -2,3 +2,6 @@ node_modules/
 dist/
 model.onnx
 .DS_Store
+data/
+.env*
+*.sqlite*

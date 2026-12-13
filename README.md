@@ -1,8 +1,28 @@
 # PawMatch
 
-A private, offline photo search tool for missing pets. An owner or shelter volunteer can compare one animal with a batch of recent sightings in a single browser tab.
+A lost-and-found directory with local AI photo search and a separate, fully offline batch matcher.
 
-## Use PawMatch
+## Start the directory
+
+With Node.js 22.13 or newer, run these commands in the project folder.
+
+```sh
+npm ci
+npm run build
+npm test
+npm start
+```
+
+Open [PawMatch](http://127.0.0.1:8787). The directory binds to this computer by default. Reports persist in data/pawmatch.sqlite and are shared by visitors using the same server. Keep that database private and outside Git. A static host can serve the standalone matcher only.
+
+- Owners can post a missing animal, two pet photos, area, date, description, optional reward, profile photo, biography and contact details. Finders can post sightings. Save the removal code to close the report after a reunion. The server stores only its hash.
+- After posting, the first photo is checked against reports of the same species from the opposite category. All reports are community submissions. No external sources are searched. Select **All pets** to broaden the search.
+- For a private search, choose **Lost** or **Found** and add a reference photo directly to **Search by photo**. DINOv2 scores the closest view per report on your device. Contact links and profile data are visible to anyone with directory access. The service does not verify ownership.
+- **AI settings** optionally accepts a vision model ID and key for OpenRouter, OpenAI, a local Ollama server or a compatible chat completions endpoint. Browser cross-origin access and two base64 image inputs must be supported. Configure only trusted endpoints. The key is held in the tab. Optional comparisons send two pet images directly to the selected provider after permission from the listing and confirmation from the reviewer. Never include private information in pet pictures. The standalone matcher has no provider settings.
+
+This is a local pilot. A public deployment needs a persistent backend, HTTPS, abuse prevention, moderation and a privacy and removal process. Review contact visibility before opening access. For large directories, move embedding indexing off the browser. The current client reads every matching listing and downloads its photos during ranking.
+
+## Use the standalone offline matcher
 
 Open the built HTML file in a recent desktop browser with WebAssembly SIMD support. No account, server, extension, or API key is needed.
 
@@ -15,7 +35,7 @@ The app searches only the photos you provide. Nothing is uploaded. No photos or 
 
 ## Build from source
 
-Use Node.js 20 or newer and npm. From the repository root run
+Use Node.js 22.13 or newer and npm. From the repository root run
 
 ```sh
 npm ci
