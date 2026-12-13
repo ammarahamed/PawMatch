@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' data: blob:; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; worker-src blob:">
+<title>PawMatch · Missing pet photo search</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<div class="logo"><svg width="36" height="36" viewBox="0 0 40 40" fill="currentColor"><rect width="40" height="40" rx="13" fill="#16483e"/><g fill="#ffcc72" transform="rotate(-12 20 20)"><ellipse cx="10" cy="17" rx="3" ry="4"/><ellipse cx="17" cy="11" rx="3" ry="4"/><ellipse cx="25" cy="12" rx="3" ry="4"/><ellipse cx="31" cy="18" rx="3" ry="4"/><path d="M10 28Q10 25 16 20Q20 16 24 20Q34 29 27 31Q20 29 14 31Q10 31 10 28"/></g></svg>PawMatch</div>
+<div class="privacy"><span></span> Offline · Photos stay on this device</div>
+<button class="plain" id="help">How it works</button>
+</div></header>
+<main class="wrap">
+<section class="hero">
+<div><small>Missing pet search</small>
+<h1>Find a familiar face.</h1>
+<p>Compare your pet’s photos with found animals. Review the closest visual matches first.</p></div>
+<svg class="pets" viewBox="0 0 310 160" aria-hidden="true">
+<circle cx="160" cy="91" r="84" fill="#ffde99"/>
+<g stroke="#163e36" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<path fill="#e99851" d="M110 157Q107 132 119 115C80 95 110 29 136 31Q166 14 192 32C223 45 225 106 201 119L213 157"/>
+<path fill="#975135" d="M133 32Q119 19 96 48C56 102 108 108 115 76Z M190 32Q202 24 220 42C265 92 222 112 208 80Z"/>
+<path fill="#fff9ed" stroke="none" d="M139 155L151 109Q123 103 139 79Q150 66 154 42Q162 26 170 42Q172 63 184 79Q198 101 175 110L189 155Z"/>
+<path fill="#163e36" d="M154 83Q151 77 162 78Q175 77 170 83L162 90Z"/>
+<path fill="none" d="M162 89V95Q155 103 149 96M162 95Q169 103 175 96"/>
+<path stroke-width="7" d="M138 65v3M186 65v3"/>
+<path fill="#317968" d="M116 114Q162 131 204 114L206 126Q161 145 113 126Z"/>
+<circle cx="162" cy="135" r="9" fill="#ffca57"/>
+<path fill="#faf6e9" d="M34 155L42 136Q16 120 31 91L31 59L55 78Q64 74 78 78L103 60L101 94Q115 121 90 136L98 155Z"/>
+<path fill="#294f48" d="M32 61L54 79Q49 93 30 96ZM102 62L80 79Q84 101 101 96Z"/>
+<path d="M49 105v2M84 105v2" stroke-width="6"/>
+<path fill="none" d="M64 114h5L66 117L64 114M66 117Q62 124 57 119M66 117Q71 124 75 119M42 115L19 111M42 122L20 126M91 115l23-5M91 122l21 5"/>
+<path stroke="#37836e" d="M253 58v18M244 67h18M57 22v14M50 29h14M276 99v10M271 104h10"/>
+<path d="M10 156H282"/>
+</g></svg></section>
+<div class="inputs">
+<section class="panel" id="reference">
+<h2><b>1</b> Missing pet</h2><p>Choose up to 5 clear photos of the same pet.</p>
+<button class="drop"><span class="add">+</span><strong>Add pet photos</strong><span>or drop them here</span></button>
+<input type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+<div class="tray"></div></section>
+<section class="panel" id="found">
+<h2><b>2</b> Found animals</h2><p>Choose up to 100 photos from shelters or sightings.</p>
+<button class="drop"><span class="add">+</span><strong>Add found photos</strong><span>or drop them here</span></button>
+<input type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+<div class="tray"></div></section></div>
+<div class="actions"><span id="status" role="status">JPG, PNG or WebP · One animal per photo</span><button id="reset" class="plain" hidden>Clear all</button><button id="run" class="primary" disabled>Find matches →</button></div>
+<progress hidden></progress>
+<section id="results" hidden>
+<div class="actions"><h2>Closest matches</h2><button id="filter" class="plain">Shortlist</button><button id="csv" class="plain">Export CSV ↓</button></div>
+<p>Ranked by visual similarity. Even the closest photo could show a different animal.</p>
+<div id="grid"></div>
+</section>
+<footer>PawMatch 0.1 · DINOv2 Small <button id="legal" class="plain">Open-source licences</button></footer>
+</main>
+<dialog><form method="dialog"><button aria-label="Close" class="plain">Close ✕</button></form><article></article></dialog>
+<script id="model" type="application/octet-stream">@@MODEL@@</script>
+<script id="wasm" type="application/octet-stream">@@WASM@@</script>
+<script type="module">
+@@ENGINE@@
+@@APP@@
+</script>
+<template id="runtime">@@ORT@@</template>
+<template id="loader">@@LOADER@@</template>
+<template id="licenses"><pre>@@NOTICES@@</pre></template>
+</body></html>

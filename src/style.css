@@ -1,0 +1,61 @@
+*{box-sizing:border-box}
+:root{--ink:#163e36;--dim:#526963;--line:#dedfd7;--mint:#e5f1e9;--paper:#f9f8f3}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.wrap{width:min(1040px,91%);margin:auto}
+header{border-bottom:1px solid var(--line);background:white}
+.nav,.logo,.actions,.hero,h2,footer,.privacy{display:flex;align-items:center;gap:12px}
+.nav{height:78px}
+.logo{font-size:24px;font-weight:800;letter-spacing:-1px;margin-right:auto}
+.privacy,footer,#status{font-size:14px;color:var(--dim)}
+.privacy span{background:#318159;width:8px;height:8px;border-radius:50%}
+.hero{justify-content:space-between;padding:42px 0 34px}
+.pets{width:29%;margin-right:3%}
+small{text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:750;color:#366e5e}
+h1{font:600 clamp(36px,5.3vw,64px)/1.08 Georgia,serif;letter-spacing:-.05em;margin:9px 0 12px}
+p{color:var(--dim);margin:0 0 18px}
+.hero p{max-width:530px;margin:0;font-size:18px}
+.inputs,.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.panel,dialog,.result{min-width:0;border:1px solid var(--line);border-radius:22px;background:white;padding:26px;box-shadow:0 3px 5px #24332204}
+h2{margin:0 0 8px;font-size:21px;letter-spacing:-.5px}
+h2 b,.add{display:grid;place-items:center;width:30px;height:30px;font-size:15px;border-radius:50%;background:var(--mint)}
+.panel p{font-size:15px}
+button{font:inherit;font-weight:600;border:0;color:inherit;background:transparent;cursor:pointer;padding:0}
+button:focus-visible{outline:3px solid #bd7415;outline-offset:3px}
+button:disabled{opacity:.53;cursor:default}
+.drop{display:flex;width:100%;min-height:172px;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1.5px dashed #8cac9c;border-radius:15px;background:#f7fbf7}
+#found .drop{border-color:#c9af76;background:#fffbf1}
+.add{font-size:26px;font-weight:400;width:42px;height:42px;margin-bottom:4px}
+#found .add{background:#ffe5ac}
+.drop span:last-child{color:var(--dim);font-size:14px;font-weight:400}
+.drop:hover,.drop.active,#found .drop:hover,#found .active{border-style:solid;background:var(--mint)}
+.tray{display:flex;flex-wrap:wrap;gap:9px;max-height:180px;overflow:auto}
+.tray:not(:empty){padding:12px 3px 4px}
+.panel:has(.tray:not(:empty)) .drop{min-height:52px;flex-direction:row;gap:8px}
+.panel:has(.tray:not(:empty)) .add{display:none}
+.tray button{position:relative}
+.tray img{width:66px;height:66px;object-fit:cover;border-radius:10px;display:block}
+.tray button:after{content:'×';background:var(--ink);color:white;position:absolute;top:-5px;right:-4px;font-size:14px;border-radius:50%;width:21px}
+.actions{margin:22px 0;flex-wrap:wrap}
+.actions>:first-child{margin:0 auto 0 0}
+.plain{font-size:14px;padding:9px 12px;border-radius:9px}
+.plain:hover,.plain[aria-pressed=true]{background:var(--mint)}
+.primary{border-radius:13px;padding:16px 34px;background:var(--ink);color:white}
+.primary:enabled:hover{background:#256652}
+progress{width:100%;accent-color:var(--ink)}
+footer{border-top:1px solid var(--line);margin:46px 0 14px;padding:15px 0;justify-content:space-between}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:16px}
+.result{padding:12px;text-align:center}
+.result button{width:100%;overflow-wrap:anywhere}
+.result img,.pair img{width:100%;height:205px;object-fit:contain;background:var(--paper);border-radius:12px;display:block;margin-bottom:8px}
+dialog{color:var(--ink);width:min(920px,96%);max-height:92vh}
+dialog::backdrop{background:#0a2924ad}
+form{text-align:right}
+.pair img{height:45vh}
+.pair div{min-width:0;overflow-wrap:anywhere}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media(max-width:760px){
+.inputs{grid-template-columns:1fr}.privacy{display:none}.hero{padding:24px 0}.pets{display:none}
+.nav{height:62px}.panel{padding:18px}.drop{min-height:126px}.hero p{font-size:16px}
+#status{width:100%}.primary{flex:1}.pair{gap:8px}.pair img{height:27vh}dialog{padding:12px}
+}
