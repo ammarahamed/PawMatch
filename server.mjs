@@ -5,6 +5,10 @@ import {randomBytes,createHash,randomUUID} from 'node:crypto';
 import {createCanvas, loadImage} from '@napi-rs/canvas';
 
 const assets = {
+  '/community':['directory/index.html','text/html'],
+  '/services':['directory/index.html','text/html'],
+  '/social.mjs':['directory/social.mjs','text/javascript'],
+  '/cloud.mjs':['directory/cloud.mjs','text/javascript'],
   '/':['directory/index.html','text/html'],
   '/directory.js':['directory/directory.js','text/javascript'],
   '/style.css':['src/style.css','text/css'],
@@ -38,8 +42,10 @@ export function directory(path){
   db.exec(`CREATE TABLE IF NOT EXISTS reports(
     id TEXT PRIMARY KEY, info TEXT, secret TEXT, pet BLOB, extra BLOB, avatar BLOB, created INTEGER
   )`);
+  db.exec('CREATE TABLE IF NOT EXISTS posts(id TEXT PRIMARY KEY, section TEXT, info TEXT, secret TEXT, image BLOB, created INTEGER)');
   const server=createServer(async(req,res)=>{
-    const url=new URL(req.url,'http://localhost');
+    let url;
+    try{url=new URL(req.url,'http://localhost')}catch{res.writeHead(400);res.end();return}
     const route=url.pathname;
     const reply=(code,value)=>{
       res.writeHead(code,{'Content-Type':'application/json'});
@@ -58,6 +64,16 @@ export function directory(path){
         createReadStream(file).on('error',()=>res.destroy()).pipe(res);
         return;
       }
+      const social=route.match(/^\/api\/(community|services)(?:\/([a-f0-9-]{36})(\/image)?)?$/);
+      if(social&&req.method==='GET'){
+        if(!social[2])return reply(200,db.prepare('SELECT id,info,created FROM posts WHERE section=? ORDER BY created DESC').all(social[1]).map(({id,info,created})=>({id,created,...JSON.parse(info)})));
+        if(social[3]){
+          const image=db.prepare('SELECT image FROM posts WHERE section=? AND id=?').get(social[1],social[2])?.image;
+          if(!image)return reply(404,{error:'No image'});
+          res.setHeader('Content-Type','image/jpeg');
+          return res.end(image);
+        }
+      }
       if(req.method==='GET' && route==='/api/reports'){
         return reply(200,db.prepare('SELECT id,info FROM reports ORDER BY created DESC').all().map(row=>({id:row.id,...JSON.parse(row.info)})));
       }
@@ -69,13 +85,19 @@ export function directory(path){
         return res.end(data);
       }
       if(req.headers.origin && new URL(req.headers.origin).host!==req.headers.host) return reply(403,{error:'Different origin'});
+      if(social?.[2]&&!social[3]&&req.method==='DELETE'){
+        const token=(req.headers.authorization||'').replace(/^Bearer /,'');
+        if(!db.prepare('DELETE FROM posts WHERE section=? AND id=? AND secret=?').run(social[1],social[2],hash(token)).changes)
+          return reply(403,{error:'Invalid code or post already removed.'});
+        return reply(200,{removed:true});
+      }
       if(match && req.method==='DELETE' && !match[2]){
         const token=(req.headers.authorization||'').replace(/^Bearer /,'');
         if(!db.prepare('DELETE FROM reports WHERE id=? AND secret=?').run(match[1],hash(token)).changes)
           return reply(403,{error:'Incorrect removal code or report already removed.'});
         return reply(200,{removed:true});
       }
-      if(route!='/api/reports'||req.method!=='POST') return reply(404,{error:'Unknown request'});
+      if((route!='/api/reports'&&(!social||social[2]))||req.method!=='POST') return reply(404,{error:'Unknown request'});
       if(req.headers['content-type']!=='application/json') return reply(415,{error:'JSON required'});
       let size=0;
       const chunks=[];
@@ -86,6 +108,26 @@ export function directory(path){
       }
       const body=JSON.parse(Buffer.concat(chunks));
       const info={};
+      if(social){
+        const service=social[1]==='services';
+        const categories=service?['Veterinary clinic','Pet store','Rescue & shelter','Grooming','Boarding','Training','Pet transport','Company','Other']:['Update','Event','Help needed','Adoption','Reunited','Advice'];
+        for(const [key,max] of Object.entries({title:90,person:70,category:40,area:90,description:1200,contact:120,hours:120,website:300})){
+          info[key]=String(body[key]??'').trim();
+          if(info[key].length>max)return reply(400,{error:'Shorten '+key});
+        }
+        if(!categories.includes(info.category)||!info.title||!info.area||!info.description||!(service?info.contact:info.person)||body.consent!==true)
+          return reply(400,{error:'Complete required fields and consent to sharing.'});
+        if(info.website){
+          const site=new URL(info.website);
+          if(site.protocol!=='https:'||site.username||site.password)return reply(400,{error:'Enter an HTTPS website.'});
+          info.website=site.href;
+        }
+        info.image=!!body.image;
+        const image=body.image?await photo(body.image,1100):null;
+        const id=randomUUID(),code=randomBytes(24).toString('hex');
+        db.prepare('INSERT INTO posts VALUES(?,?,?,?,?,?)').run(id,social[1],JSON.stringify(info),hash(code),image,Date.now());
+        return reply(201,{id,code});
+      }
       for(const [key,max] of Object.entries({kind:5,species:10,name:60,date:10,area:100,notes:500,person:60,bio:120,contact:120,reward:50})){
         const value=String(body[key]??'').trim();
         if(value.length>max) return reply(400,{error:'Shorten '+key});

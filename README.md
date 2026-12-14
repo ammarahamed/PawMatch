@@ -18,7 +18,18 @@ Open [PawMatch](http://127.0.0.1:8787). The directory binds to this computer by 
 - Owners can post a missing animal, two pet photos, area, date, description, optional reward, profile photo, biography and contact details. Finders can post sightings. Save the removal code to close the report after a reunion. The server stores only its hash.
 - After posting, the first photo is checked against reports of the same species from the opposite category. All reports are community submissions. No external sources are searched. Select **All pets** to broaden the search.
 - For a private search, choose **Lost** or **Found** and add a reference photo directly to **Search by photo**. DINOv2 scores the closest view per report on your device. Contact links and profile data are visible to anyone with directory access. The service does not verify ownership.
-- **AI settings** optionally accepts a vision model ID and key for OpenRouter, OpenAI, a local Ollama server or a compatible chat completions endpoint. Browser cross-origin access and two base64 image inputs must be supported. Configure only trusted endpoints. The key is held in the tab. Optional comparisons send two pet images directly to the selected provider after permission from the listing and confirmation from the reviewer. Never include private information in pet pictures. The standalone matcher has no provider settings.
+## Community and services
+
+[Community](http://127.0.0.1:8787/community) is a chronological feed for updates, adoptions, events, reunions and requests for help. Add a photo or search by area, category and keywords.
+
+[Services](http://127.0.0.1:8787/services) lists veterinary clinics, shops, rescue groups, groomers, trainers, pet transport providers and other businesses. A listing can include a logo, contact details, opening hours and an HTTPS website. Listings are self-submitted and unverified. The feed and listings are separate from photo search. Keep the private removal code issued after publication.
+
+## Bring your own key
+
+1. From **Find pets**, choose **AI settings**. Select Google Gemini, OpenAI, xAI, OpenRouter, Ollama or a compatible endpoint. Pick up to three vision models from one provider. OpenRouter can load its current model catalogue without a key. Its image-input filters cannot confirm multi-image support or account access.
+2. Enter a restricted provider API key and save. The key lives in page memory. Clearing it or reloading the page resets the selection. Use a trusted copy of the app and a trusted endpoint. The browser calls that endpoint directly. No key is stored in SQLite. Access depends on the provider allowing browser requests.
+3. Choose a search photo. DINOv2 ranks the directory locally. Open a consenting report for a comparison of markings or review the first two to four eligible results together. Review the photos, endpoint and request count before sending. Providers may retain images or bill for requests. Only pet photos are included. Keep people and private information out of those photos.
+4. For a shortlist, each model returns an ordering. Valid rankings are combined by sum of positions, preserving local order on ties. Reviewed candidates appear first, with remaining results in local order. Responses with missing or duplicated candidates are discarded. Results are leads for human review. The offline HTML tool has no network or cloud settings.
 
 This is a local pilot. A public deployment needs a persistent backend, HTTPS, abuse prevention, moderation and a privacy and removal process. Review contact visibility before opening access. For large directories, move embedding indexing off the browser. The current client reads every matching listing and downloads its photos during ranking.
 
